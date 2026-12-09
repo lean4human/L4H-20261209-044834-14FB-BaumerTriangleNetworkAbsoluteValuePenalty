@@ -24,6 +24,30 @@
           "value": "该不等式检验，对非对称性引入绝对偏差惩罚，能否约束任意四输出经典三角模型中三方输出全相同的概率。"
         }
       },
+      "review": {
+        "boundary_cases": "The three type denominators are positive. The claim allows zero masses, zero penalty, equality and asymmetric local distributions.",
+        "correspondence": {
+          "conclusion": "For every triangle-local joint distribution, s₁₁₁ − (475/1000) Δ₁ ≤ 289/1000.",
+          "correspondence": "Fin 4 relabels the four outcomes. The integral, diagonal sum, type means, partition of ordered triples and exact decimal bound match the English and Chinese publication fields.",
+          "definitions": "The source pairs and integral follow Eq. (1). The all-equal probability follows Eq. (3). The type means and penalty follow §IV.B with l = 1.",
+          "hypotheses": "Every party has four outcomes and a jointly measurable conditional probability kernel for its two independent uniform sources on [0,1]. The three sources are jointly independent.",
+          "reviewer": "site-review-42IJZIZXuxgbtGd50IyXVMgpL6UiN5c8qsVA1Ty3t_0",
+          "scope": "The reviewed proposition is the exact printed-constant reading of Eq. (9) in arXiv:2405.08939v1. The manuscript preserves the approximate language of the source.",
+          "source_statement": "Bäumer, Gitton, Kriváchy, Gisin and Renner, arXiv:2405.08939v1, §IV.B, pp. 6–7, Eq. (9) and Fig. 6. See Appendix D.1 for its LHV-Net estimates."
+        },
+        "dependencies": "The frozen target imports Mathlib.MeasureTheory.Integral.Prod. The independently compiled disproof separately imports the fixed TrureTuring result.",
+        "domains": "Joint arrays are real-valued on Fin 4³. Source variables lie in the unit cube with independent uniform laws. Probability kernels can be extended to real pairs.",
+        "evidence": {
+          "audit_sha256": "8341826594c13a1faf509c41b4f93184b55289b9b138be02b237329ce0654f66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b17c3611bf574b851dfb200ccccf700d471d236500161a8aac79ce10c6b5711"
+        },
+        "nonvacuity": "Constant response probabilities yield local distributions, including the uniform array and the asymmetric deterministic point mass.",
+        "preparer": "site-publication-dc43935fd1faedaf0cb449fe0db54097405c005c",
+        "reviewer": "site-review-42IJZIZXuxgbtGd50IyXVMgpL6UiN5c8qsVA1Ty3t_0",
+        "source_sha256": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1",
+        "target_digest": "a2ba80bc29ba79130eedb4302189c4802cf067aede3e21a4b664f1b4d318e8bb"
+      },
       "source": {
         "authors": [
           "Elisa Bäumer",
@@ -38,7 +62,7 @@
         "revision": "dc43935fd1faedaf0cb449fe0db54097405c005c",
         "sha256": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2ba80bc29ba79130eedb4302189c4802cf067aede3e21a4b664f1b4d318e8bb"
     }
   }
