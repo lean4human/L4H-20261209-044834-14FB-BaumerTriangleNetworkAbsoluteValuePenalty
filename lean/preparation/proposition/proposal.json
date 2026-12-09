@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega=\\{1,2,3,4\\}$ be the outcome set of each party.",
+      "id": "four-outcomes",
+      "lean_fragment": "def isTriangleLocal (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint distribution $p$ is triangle-local if there are jointly measurable conditional probability distributions $p_A(\\cdot\\mid\\beta,\\gamma)$, $p_B(\\cdot\\mid\\gamma,\\alpha)$ and $p_C(\\cdot\\mid\\alpha,\\beta)$ on $\\Omega$",
+      "id": "response-kernels",
+      "lean_fragment": "∃ pA pB pC : Fin 4 → ℝ → ℝ → ℝ,\n    (∀ a, Measurable (Function.uncurry (pA a))) ∧\n    (∀ b, Measurable (Function.uncurry (pB b))) ∧\n    (∀ c, Measurable (Function.uncurry (pC c))) ∧\n    (∀ a x y, 0 ≤ pA a x y) ∧ (∀ b x y, 0 ≤ pB b x y) ∧ (∀ c x y, 0 ≤ pC c x y) ∧\n    (∀ x y, ∑ a, pA a x y = 1) ∧ (∀ x y, ∑ b, pB b x y = 1) ∧\n    (∀ x y, ∑ c, pC c x y = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(a,b,c)=\\int_{[0,1]^3}p_A(a\\mid\\beta,\\gamma)\\,p_B(b\\mid\\gamma,\\alpha)\\,p_C(c\\mid\\alpha,\\beta)\\,d\\alpha\\,d\\beta\\,d\\gamma.",
+      "id": "independent-unit-sources",
+      "lean_fragment": "∀ a b c, p a b c = ∫ t in Icc (0 : ℝ) 1 ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),\n      pA a t.2.1 t.2.2 * pB b t.2.2 t.1 * pC c t.1 t.2.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_X(p)=\\frac{1}{|I_X|}\\sum_{(a,b,c)\\in I_X}p(a,b,c)",
+      "id": "outcome-type-means",
+      "lean_fragment": "def outcomeType (a b c : Fin 4) : ℕ := ({a, b, c} : Finset (Fin 4)).card\n\n/-- The set of ordered outcome triples of type `m`. -/\ndef outcomeTriples (m : ℕ) : Finset (Fin 4 × Fin 4 × Fin 4) :=\n  Finset.univ.filter fun t => outcomeType t.1 t.2.1 t.2.2 = m\n\n/-- The mean probability within one outcome type. -/\nnoncomputable def typeMean (p : Fin 4 → Fin 4 → Fin 4 → ℝ) (m : ℕ) : ℝ :=\n  (∑ t ∈ outcomeTriples m, p t.1 t.2.1 t.2.2) / (outcomeTriples m).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_{111}(p)=\\sum_{k\\in\\Omega}p(k,k,k)",
+      "id": "all-equal-probability",
+      "lean_fragment": "def s111 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ k, p k k k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta_1(p)=\\sum_{X\\in\\{111,112,123\\}}\\ \\sum_{(a,b,c)\\in I_X}|M_X(p)-p(a,b,c)|.",
+      "id": "absolute-deviation",
+      "lean_fragment": "noncomputable def deltaL1 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ a, ∑ b, ∑ c, |typeMean p (outcomeType a b c) - p a b c|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_{111}(p)-0.475\\,\\Delta_1(p)\\le 0.289.",
+      "id": "exact-printed-bound",
+      "lean_fragment": "∀ p, isTriangleLocal p → s111 p - 475 / 1000 * deltaL1 p ≤ 289 / 1000",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc43935fd1faedaf0cb449fe0db54097405c005c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes Eq. (9) with the printed decimals interpreted exactly. The manuscript preserves the approximate LHV-Net estimates from which they came.",
+      "credit": "Elisa Bäumer, Victor Gitton, Tamás Kriváchy, Nicolas Gisin and Renato Renner proposed Eq. (9) in arXiv:2405.08939v1 (2024). TrureTuring refuted the printed-constant inequality with a formal counterexample having Δ₁ = 0 and s₁₁₁ = 11/36.",
+      "motivation": "The proposed triangle-network Bell inequality tests whether penalizing asymmetry bounds the probability of three equal outputs in every four-outcome classical model.",
+      "statement": "Does every triangle-local joint distribution $p(a,b,c)$ with four possible outcomes per party satisfy Eq. (9) of Bäumer et al.?\n\n$$\ns_{111}(p)-0.475\\,\\Delta_1(p)\\le 0.289.\n$$\n\nThe authors proposed this bound approximately using numerical estimates from LHV-Net at $w^*\\approx 0.678$ and $\\delta_{w^*}\\approx 0.069$. The question uses the printed constants $0.475$ and $0.289$ as exact decimals.",
+      "title": "Bäumer et al.’s absolute-value penalty inequality for the triangle network"
+    },
+    "zh": {
+      "contribution": "冻结目标按精确小数解释式 (9) 的印刷常数，并形式化其中的绝对值惩罚。题面保留 LHV-Net 数值估计的近似背景。",
+      "credit": "Elisa Bäumer、Victor Gitton、Tamás Kriváchy、Nicolas Gisin 和 Renato Renner 在 2024 年预印本 arXiv:2405.08939v1 提出式 (9)。TrureTuring 构造了 Δ₁ = 0 且 s₁₁₁ = 11/36 的三角局域分布，形式化否证了采用印刷常数的不等式。",
+      "motivation": "这条三角网络 Bell 不等式检验绝对偏差惩罚能否约束任意四输出经典局域模型中三方输出相同的概率。",
+      "statement": "在三角网络中，每方都有四种可能的输出。任意三角局域联合分布 $p(a,b,c)$ 是否都满足 Bäumer 等人的式 (9)？\n\n$$\ns_{111}(p)-0.475\\,\\Delta_1(p)\\le 0.289.\n$$\n\n作者根据 LHV-Net 的数值估计提出了这一近似界，其中 $w^*\\approx 0.678$、$\\delta_{w^*}\\approx 0.069$。本题把原文印出的 $0.475$ 和 $0.289$ 作为精确小数。",
+      "title": "Bäumer 等人的三角网络绝对值惩罚不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044834-14FB-BaumerTriangleNetworkAbsoluteValuePenalty",
+  "review_scope": {
+    "boundary_cases": "The three type denominators are positive. The claim allows zero masses, zero penalty, equality and asymmetric local distributions.",
+    "correspondence": {
+      "conclusion": "For every triangle-local joint distribution, s₁₁₁ − (475/1000) Δ₁ ≤ 289/1000.",
+      "correspondence": "Fin 4 relabels the four outcomes. The integral, diagonal sum, type means, partition of ordered triples and exact decimal bound match the English and Chinese publication fields.",
+      "definitions": "The source pairs and integral follow Eq. (1). The all-equal probability follows Eq. (3). The type means and penalty follow §IV.B with l = 1.",
+      "hypotheses": "Every party has four outcomes and a jointly measurable conditional probability kernel for its two independent uniform sources on [0,1]. The three sources are jointly independent.",
+      "reviewer": "site-review-42IJZIZXuxgbtGd50IyXVMgpL6UiN5c8qsVA1Ty3t_0",
+      "scope": "The reviewed proposition is the exact printed-constant reading of Eq. (9) in arXiv:2405.08939v1. The manuscript preserves the approximate language of the source.",
+      "source_statement": "Bäumer, Gitton, Kriváchy, Gisin and Renner, arXiv:2405.08939v1, §IV.B, pp. 6–7, Eq. (9) and Fig. 6. See Appendix D.1 for its LHV-Net estimates."
+    },
+    "dependencies": "The frozen target imports Mathlib.MeasureTheory.Integral.Prod. The independently compiled disproof separately imports the fixed TrureTuring result.",
+    "domains": "Joint arrays are real-valued on Fin 4³. Source variables lie in the unit cube with independent uniform laws. Probability kernels can be extended to real pairs.",
+    "nonvacuity": "Constant response probabilities yield local distributions, including the uniform array and the asymmetric deterministic point mass.",
+    "preparer": "site-publication-dc43935fd1faedaf0cb449fe0db54097405c005c",
+    "reviewer": "site-review-42IJZIZXuxgbtGd50IyXVMgpL6UiN5c8qsVA1Ty3t_0",
+    "source_sha256": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1",
+    "target_digest": "a2ba80bc29ba79130eedb4302189c4802cf067aede3e21a4b664f1b4d318e8bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elisa Bäumer",
+      "Victor Gitton",
+      "Tamás Kriváchy",
+      "Nicolas Gisin",
+      "Renato Renner"
+    ],
+    "locator": "arXiv:2405.08939v1, §IV.B, pp. 6–7, Eq. (9) on p. 7 and its description as a conjectured Bell inequality in Fig. 6.",
+    "path": "README.md",
+    "prior_credit": "Bäumer, Gitton, Kriváchy, Gisin and Renner proposed Eq. (9) from numerical estimates. TrureTuring formally refuted the inequality with the printed constants by constructing a triangle-local distribution with vanishing absolute-value penalty and all-equal outcome probability 11/36.",
+    "revision": "dc43935fd1faedaf0cb449fe0db54097405c005c",
+    "sha256": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1"
+  },
+  "source_digest": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1",
+  "sources": {
+    "README.md": {
+      "sha256": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Prod\n\nopen MeasureTheory Set\n\n/-- Triangle locality in Eq. (1). The input to the integral is\n`t = (α, (β, γ))`, with independent uniform sources on `[0, 1]`. -/\ndef isTriangleLocal (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=\n  ∃ pA pB pC : Fin 4 → ℝ → ℝ → ℝ,\n    (∀ a, Measurable (Function.uncurry (pA a))) ∧\n    (∀ b, Measurable (Function.uncurry (pB b))) ∧\n    (∀ c, Measurable (Function.uncurry (pC c))) ∧\n    (∀ a x y, 0 ≤ pA a x y) ∧ (∀ b x y, 0 ≤ pB b x y) ∧ (∀ c x y, 0 ≤ pC c x y) ∧\n    (∀ x y, ∑ a, pA a x y = 1) ∧ (∀ x y, ∑ b, pB b x y = 1) ∧\n    (∀ x y, ∑ c, pC c x y = 1) ∧\n    ∀ a b c, p a b c = ∫ t in Icc (0 : ℝ) 1 ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),\n      pA a t.2.1 t.2.2 * pB b t.2.2 t.1 * pC c t.1 t.2.1\n\n/-- Codes for the outcome types `111`, `112` and `123`. -/\ndef outcomeType (a b c : Fin 4) : ℕ := ({a, b, c} : Finset (Fin 4)).card\n\n/-- The set of ordered outcome triples of type `m`. -/\ndef outcomeTriples (m : ℕ) : Finset (Fin 4 × Fin 4 × Fin 4) :=\n  Finset.univ.filter fun t => outcomeType t.1 t.2.1 t.2.2 = m\n\n/-- The mean probability within one outcome type. -/\nnoncomputable def typeMean (p : Fin 4 → Fin 4 → Fin 4 → ℝ) (m : ℕ) : ℝ :=\n  (∑ t ∈ outcomeTriples m, p t.1 t.2.1 t.2.2) / (outcomeTriples m).card\n\n/-- The absolute deviation from the corresponding type mean, summed over all triples. -/\nnoncomputable def deltaL1 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ a, ∑ b, ∑ c, |typeMean p (outcomeType a b c) - p a b c|\n\n/-- The probability that all three parties have equal outcomes. -/\ndef s111 (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ :=\n  ∑ k, p k k k\n\n/-- Bäumer et al., arXiv:2405.08939v1, Eq. (9) with the printed decimals\n`0.475` and `0.289` interpreted exactly. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p, isTriangleLocal p → s111 p - 475 / 1000 * deltaL1 p ≤ 289 / 1000\n",
+    "state": "preparing",
+    "target_digest": "a2ba80bc29ba79130eedb4302189c4802cf067aede3e21a4b664f1b4d318e8bb"
+  },
+  "target_id": "proposition"
+}
