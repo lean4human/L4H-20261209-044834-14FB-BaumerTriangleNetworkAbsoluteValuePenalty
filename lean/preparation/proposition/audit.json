@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All four labels are available at each party and a label may occur with probability zero. A constant-output kernel is therefore permitted, as is an array with vanishing mass on many of the 64 events.",
+      "clause": "four-outcomes",
+      "conclusion": "Consequently the arrays to which the implication applies are four-outcome joint probability laws in the sense of the manuscript. The label bijection carries every atom and the equality-type of its index to the corresponding paper atom.",
+      "definitions": "The bijection k ↦ k + 1 from Fin 4 to the paper's labels {1,2,3,4} acts in each party position. It preserves equality of labels and keeps the party positions in their given order.",
+      "dependencies": "The correspondence uses the finite product of three four-element sets, real atom masses and finite additivity. The probability normalization follows from the three row sums in lines 12–16 and the unit mass of the integration domain.",
+      "hypotheses": "An array is eligible for the bound when it satisfies isTriangleLocal. Under this condition every atom is the integral of a nonnegative product of conditional probabilities, and summing over the 64 atoms gives integral 1.",
+      "nonvacuity": "Choosing probability 1/4 for each label in all three constant kernels gives mass 1/64 to each of the 64 atoms. The cube has total measure one, so all four outcomes have positive marginal probability in this example.",
+      "quantifiers": "Target.lean lines 7 and 39–40 quantify over a real array with one independent Fin 4 index for each of Alice, Bob and Charlie. The three independent indices give all 4³ = 64 ordered events, including repeated labels.",
+      "scope_and_credit": "The label set occurs in §II.A and the four-outcome restriction is explicit in §II.C of Bäumer et al., arXiv:2405.08939v1. §IV.B uses this same domain for Eq. (9), with the three equality types determined by repeated labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A measurable kernel on the unit square extends to all real pairs by giving it a fixed valid probability row on the measurable complement. Restricting the extension back to the square recovers the original kernel and leaves every cube integral unchanged.",
+      "clause": "response-kernels",
+      "conclusion": "Applying the chosen kernel at an incident-source pair yields a probability row for that party. The incident pairs in the integral are (β,γ), (γ,α) and (α,β), so the three conditional factors reproduce the dependence structure of Eq. (1).",
+      "definitions": "The finite family of real functions a ↦ pA a encodes Alice's conditional probability vector. Uncurrying each component gives a function on the product of its two real coordinates, and the same construction applies to Bob and Charlie.",
+      "dependencies": "Finite outcome sets identify probability kernels with measurable coordinate probabilities. The extension uses the Borel unit square and a measurable piecewise definition. Measurable coordinate projections assemble the two-variable kernels on the three-source cube.",
+      "hypotheses": "The component functions are measurable for the product Borel structure, their values are nonnegative, and each four-component row sums to one. Those row conditions give an upper bound of one on each component and ensure it is a conditional probability.",
+      "nonvacuity": "A constant uniform row is jointly measurable and normalized, and a measurable deterministic output function yields rows of zeroes and a single one by taking indicators of its label preimages. Both constructions supply admissible kernels.",
+      "quantifiers": "For each local array p, lines 8–16 require one triple of kernels to serve all output labels and all atoms. Joint measurability is required for each output component, nonnegativity for every component and input pair, and normalization for each input pair.",
+      "scope_and_credit": "Bäumer et al., §II.A.1, Eq. (1), give probabilistic response functions incident to the three classical sources and explain the deterministic choice there. Lean's real-pair domain implements those kernels through restriction and measurable extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each face at an endpoint of a source coordinate has product measure zero, so the closed interval convention leaves the same law as a half-open unit interval. The same identity allows joint atoms of mass zero.",
+      "clause": "independent-unit-sources",
+      "conclusion": "Integrating the product gives the probability of the corresponding atom. By exchanging the finite sum over atoms with integration, the sum of the integrands factors into the three row sums, so the total probability is the integral of one over the cube and equals one.",
+      "definitions": "The nested pair t represents (α,(β,γ)). The restrictions of Lebesgue volume to Icc 0 1 in each coordinate have mass one. Their product gives jointly independent uniform α, β and γ and supplies dα dβ dγ in Eq. (1).",
+      "dependencies": "Mathlib.MeasureTheory.Integral.Prod provides the product measure and product integral framework. Lebesgue volume of [0,1] equals one, and integrability of each bounded measurable factor product permits the finite sum under the integral.",
+      "hypotheses": "Each product factor is measurable after projection to its source pair and lies in [0,1] by the row hypotheses. The product is therefore measurable and integrable over the finite-measure cube.",
+      "nonvacuity": "When each party always produces label 0 its response row has a single one. The integral for (0,0,0) is the cube volume one and the integral for every other triple is zero, giving a concrete triangle-local law.",
+      "quantifiers": "After selecting the three kernels, lines 15–16 require the integral equality for every ordered output triple. One common product probability space and one common triple of kernels generate the whole array.",
+      "scope_and_credit": "§II.A.1 of Bäumer et al. gives Eq. (1) on [0,1]³ and explicitly takes uniform sources without loss of generality. The Lean product measure implements the classical independence used there, as required by the Eq. (9) quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every triple contains at least one and at most three distinct labels. The calls from deltaL1 therefore have class sizes 4, 36 or 24 and positive denominators. A class may have mean zero when all its atom masses vanish.",
+      "clause": "outcome-type-means",
+      "conclusion": "The numerator of typeMean sums each atom in the filtered class once, and its denominator is the number of those atoms cast to the reals. This is the arithmetic mean M_X of the corresponding outcome type in §IV.B.",
+      "definitions": "Type 1 corresponds to I₁₁₁, type 2 to I₁₁₂ and type 3 to I₁₂₃. There are four all-equal triples, 4 × 3 × 3 triples formed by choosing the repeated label, singleton label and singleton position, and 4 × 3 × 2 all-distinct triples.",
+      "dependencies": "The set of labels inside a triple discards duplicate labels, whereas the finite set of triples preserves party positions. Filtering, counting, finite summation and real division then give the means. Lean also independently checks the three cardinalities.",
+      "hypotheses": "Each party uses the same four labels, and coordinate positions in the tuple remain ordered. The classification only tests equalities of labels, so it applies to arbitrary input arrays, including asymmetric probabilities.",
+      "nonvacuity": "The triples (0,0,0), (0,0,1) and (0,1,2) exhibit the three classes, so each mean appearing in the source is defined. For the uniform local law all three class means are exactly 1/64.",
+      "quantifiers": "For each of the 64 ordered triples, outcomeType selects the single index m equal to its number of distinct labels. For each m in {1,2,3}, outcomeTriples m includes every triple with that index once.",
+      "scope_and_credit": "Bäumer et al., §IV.B, pp. 6–7, define these three index sets and their arithmetic means and list their cardinalities. The factor three for the singleton position implements the source's count of 36 and distinguishes ordered triples from unordered label multisets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a deterministic law with three fixed distinct labels all diagonal masses vanish and s111 is zero. When the parties always output the same fixed label its diagonal mass is one and the sum is one.",
+      "clause": "all-equal-probability",
+      "conclusion": "For a general local law the probability is the sum of its individual diagonal masses. For a fully symmetric law all four diagonal masses coincide, so the same sum reduces under the label bijection to the paper's 4p(1,1,1).",
+      "definitions": "The event A = B = C is the disjoint union of the four atoms indexed by (k,k,k). The definition s111 adds those four joint masses with no normalization by the class size.",
+      "dependencies": "The calculation uses disjoint finite additivity for the four diagonal atoms and the identification of the label set with Fin 4. Reduction to four copies of one mass additionally uses common-label permutation invariance.",
+      "hypotheses": "Locality ensures the array's entries are probabilities. The event identity itself needs a probability law on the ordered triples. Equality of the diagonal masses follows if the law is invariant under common relabeling of the outcomes.",
+      "nonvacuity": "Independent uniform responses yield the local law with each diagonal atom of mass 1/64 and hence s111 = 1/16. Constant deterministic responses provide local laws attaining both endpoint values of the event probability.",
+      "quantifiers": "The diagonal sum in lines 34–35 ranges over every label k in Fin 4 exactly once. It gives the all-equal event probability for every eligible p, irrespective of differences between the four diagonal masses.",
+      "scope_and_credit": "Bäumer et al., §II.C, Eq. (3), name s₁₁₁ as the event probability in their discussion of fully symmetric laws. §IV.B uses that probability for generic laws, and the diagonal sum extends the event probability to this full scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The penalty is zero for the uniform law and for every distribution constant within each type, including the upstream witness. Terms for zero-mass atoms are still included and contribute the magnitude of the relevant class mean.",
+      "clause": "absolute-deviation",
+      "conclusion": "Partitioning the full sum by the type of each atom gives exactly Δ₁ in §IV.B. Each summand is nonnegative, and the sum vanishes exactly when every atom equals the mean of its class.",
+      "definitions": "At an atom (a,b,c), the term is the real absolute value of typeMean p (outcomeType a b c) minus p(a,b,c). This is the paper's deviation from M_X raised to the first power, with no additional averaging of the deviations.",
+      "dependencies": "The identity uses the finite partition from outcomeType, the class means from typeMean, additivity of finite sums and real absolute value. Vanishing of the sum yields vanishing of each term by termwise nonnegativity.",
+      "hypotheses": "The three outcome classes form a disjoint partition and their cardinalities are positive. Thus the class mean used at every atom is well-defined. The input may have unequal masses within a class.",
+      "nonvacuity": "For the local point mass at (0,0,0), the diagonal class has mean 1/4. Its four deviations are 3/4, 1/4, 1/4 and 1/4, while the other two classes have only zero terms. The penalty is therefore 3/2.",
+      "quantifiers": "The three nested sums of deltaL1 visit every ordered triple in Fin 4³ once. Each triple receives one contribution computed from its own equality type, so regrouping the sums gives one inner sum over each of I₁₁₁, I₁₁₂ and I₁₂₃.",
+      "scope_and_credit": "Bäumer et al., §IV.B and Appendix D.1, give the absolute-value case l = 1 for Eq. (9). Equation (10) and Appendix D.2 instead square the deviations and state a separate proposed inequality with different coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality at the threshold. At Δ₁ = 0 it becomes s111 ≤ 289/1000. This specialization is included in the universal clause and is precisely where the pinned counterexample violates the bound.",
+      "clause": "exact-printed-bound",
+      "conclusion": "Under that antecedent the frozen proposition asserts s111(p) − (475/1000) Δ₁(p) ≤ 289/1000. Both published languages pose the same universal inequality using the printed decimals as exact values and retain the authors' approximate derivation.",
+      "definitions": "The real fractions 475/1000 and 289/1000 are precisely the printed decimals 0.475 and 0.289. The left side is the agreement probability with coefficient one minus 475/1000 times the absolute-deviation penalty defined above.",
+      "dependencies": "The statement uses real arithmetic, s111, deltaL1 and isTriangleLocal. The separate disproof uses the pinned TrureTuring theorem result, whose claim is definitionally equal to wishpool_target_prop. Its equal-type atom counts make the penalty vanish and its four diagonal counts give 11/36.",
+      "hypotheses": "The antecedent is triangle locality with four labels per party. It imposes the three incident-source probability kernels and their product-measure representation. The numerical estimates for w and δw explain the proposed constants in the manuscript.",
+      "nonvacuity": "The local law with independent uniform responses gives Δ₁ = 0 and s111 = 1/16, so the antecedent holds and this instance satisfies the bound. The pinned witness also satisfies locality, but gives Δ₁ = 0 and s111 = 11/36, exceeding 289/1000 by 149/9000.",
+      "quantifiers": "The outer ∀ p covers all joint arrays on Fin 4³, and the implication applies to every p that admits an Eq. (1) model. This matches 'all local models' in §IV.B and includes asymmetric triangle-local laws.",
+      "scope_and_credit": "Elisa Bäumer, Victor Gitton, Tamás Kriváchy, Nicolas Gisin and Renato Renner proposed Eq. (9) in arXiv:2405.08939v1, §IV.B, p. 7, with approximate w* = 0.678 and δw* = 0.069. Fig. 6 calls it a conjectured Bell inequality. TrureTuring supplies the formal refutation of the frozen exact-decimal reading. Equation (10), optimization over w and the exact symmetric maximum are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b17c3611bf574b851dfb200ccccf700d471d236500161a8aac79ce10c6b5711",
+  "repository": "lean4human/L4H-20261209-044834-14FB-BaumerTriangleNetworkAbsoluteValuePenalty",
+  "reviewer_operation": "site-review-42IJZIZXuxgbtGd50IyXVMgpL6UiN5c8qsVA1Ty3t_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Bäumer, Gitton, Kriváchy, Gisin and Renner, arXiv:2405.08939v1, against both published languages, the frozen manuscript and the frozen Target.lean. Section II.A.1, Eq. (1), supplies one triple of jointly measurable response kernels with their incident source pairs and independent uniform sources. Under their probability row conditions the finite sum of the atom integrals is one. Section II.C, Eq. (3), names the all-equal event, and summing the diagonal atoms applies to every local law in §IV.B. Section IV.B on pp. 6–7 gives the three outcome classes, their arithmetic means and the l = 1 sum of absolute deviations. The classes partition all 64 ordered triples and their sizes 4, 36 and 24 are positive. Equation (9) applies to all local models, including asymmetric ones. Fig. 6 identifies it as conjectured and Appendix D.1 explains the numerical estimates. The two published languages and the frozen target treat the displayed decimals as exact and retain the approximation context in the prose. Each source clause has an exact anchor in the frozen manuscript and a matching fragment of the frozen Lean file. The separate Eq. (10) squared penalty and the §V symmetric existence question have different propositions. The pinned TrureTuring proof refutes the exact Eq. (9) proposition by a local law with Δ₁ = 0 and s111 = 11/36.",
+  "source_digest": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1",
+  "target_id": "proposition"
+}
