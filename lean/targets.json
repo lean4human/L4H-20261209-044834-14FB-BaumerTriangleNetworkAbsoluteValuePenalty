@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044834-14FB-BaumerTriangleNetworkAbsoluteValuePenalty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every triangle-local joint distribution $p(a,b,c)$ with four possible outcomes per party satisfy Eq. (9) of Bäumer et al.?\n\n$$\ns_{111}(p)-0.475\\,\\Delta_1(p)\\le 0.289.\n$$\n\nThe authors proposed this bound approximately using numerical estimates from LHV-Net at $w^*\\approx 0.678$ and $\\delta_{w^*}\\approx 0.069$. The question uses the printed constants $0.475$ and $0.289$ as exact decimals.",
+          "title": "Bäumer et al.’s absolute-value penalty inequality for the triangle network",
+          "value": "The proposed inequality tests whether an absolute-deviation penalty for asymmetry can bound the probability of three equal outcomes in every four-outcome classical triangle model."
+        },
+        "zh": {
+          "statement": "在三角网络中，每方都有四种可能的输出。任意三角局域联合分布 $p(a,b,c)$ 是否都满足 Bäumer 等人的式 (9)？\n\n$$\ns_{111}(p)-0.475\\,\\Delta_1(p)\\le 0.289.\n$$\n\n作者根据 LHV-Net 的数值估计提出了这一近似界，其中 $w^*\\approx 0.678$、$\\delta_{w^*}\\approx 0.069$。本题把原文印出的 $0.475$ 和 $0.289$ 作为精确小数。",
+          "title": "Bäumer 等人的三角网络绝对值惩罚不等式",
+          "value": "该不等式检验，对非对称性引入绝对偏差惩罚，能否约束任意四输出经典三角模型中三方输出全相同的概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elisa Bäumer",
+          "Victor Gitton",
+          "Tamás Kriváchy",
+          "Nicolas Gisin",
+          "Renato Renner"
+        ],
+        "locator": "arXiv:2405.08939v1, §IV.B, pp. 6–7, Eq. (9) on p. 7 and its description as a conjectured Bell inequality in Fig. 6.",
+        "path": "README.md",
+        "prior_credit": "Bäumer, Gitton, Kriváchy, Gisin and Renner proposed Eq. (9) from numerical estimates. TrureTuring formally refuted the inequality with the printed constants by constructing a triangle-local distribution with vanishing absolute-value penalty and all-equal outcome probability 11/36.",
+        "revision": "dc43935fd1faedaf0cb449fe0db54097405c005c",
+        "sha256": "73840d6e6618a728782104deeacfe1063a75e9d160a5ba832ae274de294f15e1"
+      },
+      "state": "preparing",
+      "target_digest": "a2ba80bc29ba79130eedb4302189c4802cf067aede3e21a4b664f1b4d318e8bb"
+    }
+  }
 }
